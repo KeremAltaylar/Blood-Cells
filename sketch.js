@@ -8,19 +8,17 @@ var particles = [];
 var flowfield;
 var magv;
 var cr = fxrandRange(175, 255, 1);
-//var cg = random(0, 255);
 var cg = fxrandRange(10, 25, 1);
 var cb = fxrandRange(10, 60, 1);
 var indexk = 0;
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
-
   cols = floor(windowWidth / scl);
   rows = floor(windowHeight / scl);
   fr = createP("");
   flowfield = new Array(cols * rows);
-  for (i = 0; i < 1000; i++) {
+  for (var i = 0; i < 1000; i++) {
     particles[i] = new Particle(cr, cg, cb, fxrand() * i, fxrand() * i);
   }
   background(255);
@@ -35,20 +33,11 @@ function draw() {
     var xoff = 0;
     for (var x = 0; x < cols; x++) {
       var index = x + y * cols;
-      flowfield[index] = v;
       var angle = fxrand() * xoff;
       var v = p5.Vector.fromAngle(angle);
       v.setMag(magv);
+      flowfield[index] = v;
       xoff += inc;
-      stroke(0, 130);
-      // push();
-      // translate(x * scl, y * scl);
-      // rotate(v.heading());
-      // strokeWeight(0.1);
-      // line(0, 0, scl, 0);
-      // pop(); //fill(r);
-
-      //rect(scl * x, scl * y, scl, scl);
     }
     yoff += inc;
     zoff += 0.0008;
@@ -71,18 +60,14 @@ function draw() {
   );
   pop();
   indexk = indexk + 1;
-  //console.log(indexk);
 }
+
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
-
   cols = floor(windowWidth / scl);
   rows = floor(windowHeight / scl);
-  //fr = createP("");
   flowfield = new Array(cols * rows);
-
-  for (i = 0; i < 1000; i++) {
-    //particles[i] = new Particle(3, 0 + i * 20, 0);
+  for (var i = 0; i < 1000; i++) {
     particles[i] = new Particle(
       cr,
       cg,
@@ -96,14 +81,12 @@ function windowResized() {
   background(255);
   rectMode(RADIUS);
   fill(255);
-  //fill(alpha(50));
   rect(
     windowWidth / 2,
     windowHeight / 2,
     windowWidth / 2 - 30,
     windowHeight / 2 - 30
   );
-
   rectMode(RADIUS);
   fill(255, 1 * sin(millis() * 1000));
   noStroke();
@@ -114,10 +97,30 @@ function windowResized() {
     windowHeight / 2 - 30
   );
   pop();
+  indexk = 0;
+  loop();
+}
+
+function mousePressed() {
+  cols = floor(windowWidth / scl);
+  rows = floor(windowHeight / scl);
+  flowfield = new Array(cols * rows);
+  for (var i = 0; i < 1000; i++) {
+    particles[i] = new Particle(
+      cr,
+      cg,
+      cb,
+      fxrand() * windowWidth,
+      fxrand() * windowHeight
+    );
+  }
+  background(255);
+  indexk = 0;
+  loop();
 }
 
 function fxrandRange(min, max, step) {
-  value = Math.round((fxrand() * (max - min)) / step);
+  var value = Math.round((fxrand() * (max - min)) / step);
   return value * step + min;
 }
 

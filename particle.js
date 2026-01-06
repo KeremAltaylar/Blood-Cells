@@ -25,7 +25,6 @@ function Particle(r, g, b, x, y) {
     stroke(r, g, b);
     strokeWeight(0.1);
     line(this.pos.x, this.pos.y, this.prevPos.x, this.prevPos.y);
-    //point(this.pos.x, this.pos.y);
     this.updatePrev();
   };
   this.updatePrev = function () {
@@ -81,7 +80,6 @@ function Particle2() {
     stroke(25, 70, 160, 240);
     strokeWeight(0.3);
     line(this.pos.x, this.pos.y, this.prevPos.x, this.prevPos.y);
-    //point(this.pos.x, this.pos.y);
     this.updatePrev();
   };
   this.updatePrev = function () {
